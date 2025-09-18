@@ -1,0 +1,331 @@
+D<!OCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>711typer - Master Your Typing Skills</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app" id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-text">711</span>
+                    <span class="logo-accent">typer</span>
+                </h1>
+                <div class="header-controls">
+                    <button class="btn btn-icon" id="themeToggle" title="Toggle Theme">
+                        <span class="icon">🌙</span>
+                    </button>
+                    <button class="btn btn-icon" id="soundToggle" title="Toggle Sound">
+                        <span class="icon">🔊</span>
+                    </button>
+                    <button class="btn btn-icon" id="settingsBtn" title="Settings">
+                        <span class="icon">⚙️</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Menu -->
+        <div class="screen" id="menuScreen">
+            <div class="menu-container">
+                <div class="menu-header">
+                    <h2>Choose Your Challenge</h2>
+                    <p>Select a game mode to start improving your typing skills</p>
+                </div>
+                
+                <div class="game-modes">
+                    <div class="game-mode" data-mode="timeAttack">
+                        <div class="mode-icon">⏱️</div>
+                        <h3>Time Attack</h3>
+                        <p>Type as much as you can in limited time</p>
+                        <div class="mode-stats">
+                            <span>Duration: 1-5 minutes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="game-mode" data-mode="endless">
+                        <div class="mode-icon">∞</div>
+                        <h3>Endless Mode</h3>
+                        <p>Keep typing until you make too many mistakes</p>
+                        <div class="mode-stats">
+                            <span>Max errors: 5</span>
+                        </div>
+                    </div>
+                    
+                    <div class="game-mode" data-mode="accuracy">
+                        <div class="mode-icon">🎯</div>
+                        <h3>Accuracy Challenge</h3>
+                        <p>Focus on precision over speed</p>
+                        <div class="mode-stats">
+                            <span>Target: 98%+ accuracy</span>
+                        </div>
+                    </div>
+                    
+                    <div class="game-mode" data-mode="speedBurst">
+                        <div class="mode-icon">⚡</div>
+                        <h3>Speed Burst</h3>
+                        <p>Quick 30-second speed challenges</p>
+                        <div class="mode-stats">
+                            <span>30 seconds per burst</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="difficulty-selector">
+                    <h3>Difficulty Level</h3>
+                    <div class="difficulty-options">
+                        <button class="difficulty-btn active" data-level="1">Beginner</button>
+                        <button class="difficulty-btn" data-level="2">Easy</button>
+                        <button class="difficulty-btn" data-level="3">Medium</button>
+                        <button class="difficulty-btn" data-level="4">Hard</button>
+                        <button class="difficulty-btn" data-level="5">Expert</button>
+                    </div>
+                </div>
+
+                <div class="category-selector">
+                    <h3>Word Category</h3>
+                    <select class="category-select" id="categorySelect">
+                        <option value="common">Common Words</option>
+                        <option value="programming">Programming Terms</option>
+                        <option value="quotes">Famous Quotes</option>
+                        <option value="sentences">Sentences</option>
+                        <option value="numbers">Numbers & Symbols</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary btn-large" id="startGameBtn" disabled>
+                    Start Game
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div class="screen hidden" id="gameScreen">
+            <div class="game-header">
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">WPM</span>
+                        <span class="stat-value" id="wpmStat">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Accuracy</span>
+                        <span class="stat-value" id="accuracyStat">100%</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Errors</span>
+                        <span class="stat-value" id="errorsStat">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Time</span>
+                        <span class="stat-value" id="timeStat">0:00</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" id="pauseBtn">Pause</button>
+            </div>
+
+            <div class="game-content">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <div class="text-display" id="textDisplay">
+                    <div class="text-content" id="textContent"></div>
+                </div>
+                
+                <div class="input-section">
+                    <input 
+                        type="text" 
+                        class="text-input" 
+                        id="textInput" 
+                        placeholder="Start typing here..."
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                    >
+                </div>
+
+                <div class="live-stats">
+                    <div class="live-stat">
+                        <span class="live-stat-label">Current WPM</span>
+                        <span class="live-stat-value" id="liveWPM">0</span>
+                    </div>
+                    <div class="live-stat">
+                        <span class="live-stat-label">Last 10 Words</span>
+                        <span class="live-stat-value" id="recentWPM">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="screen hidden" id="resultsScreen">
+            <div class="results-container">
+                <div class="results-header">
+                    <h2>Game Complete!</h2>
+                    <div class="results-score">
+                        <span class="score-value" id="finalScore">0</span>
+                        <span class="score-label">points</span>
+                    </div>
+                </div>
+
+                <div class="results-stats">
+                    <div class="result-stat">
+                        <span class="result-label">Words Per Minute</span>
+                        <span class="result-value" id="finalWPM">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">Accuracy</span>
+                        <span class="result-value" id="finalAccuracy">0%</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">Total Words</span>
+                        <span class="result-value" id="totalWords">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">Total Errors</span>
+                        <span class="result-value" id="totalErrors">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">Time Taken</span>
+                        <span class="result-value" id="totalTime">0:00</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">Longest Streak</span>
+                        <span class="result-value" id="longestStreak">0</span>
+                    </div>
+                </div>
+
+                <div class="performance-chart">
+                    <h3>WPM Over Time</h3>
+                    <canvas id="performanceChart" width="400" height="200"></canvas>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+                    <button class="btn btn-secondary" id="mainMenuBtn">Main Menu</button>
+                    <button class="btn btn-secondary" id="viewStatsBtn">View Stats</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Screen -->
+        <div class="screen hidden" id="statsScreen">
+            <div class="stats-container">
+                <div class="stats-header">
+                    <h2>Your Statistics</h2>
+                    <p>Track your typing improvement over time</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stats-card">
+                        <h3>Overall Performance</h3>
+                        <div class="stats-row">
+                            <span>Average WPM</span>
+                            <span id="avgWPM">0</span>
+                        </div>
+                        <div class="stats-row">
+                            <span>Best WPM</span>
+                            <span id="bestWPM">0</span>
+                        </div>
+                        <div class="stats-row">
+                            <span>Average Accuracy</span>
+                            <span id="avgAccuracy">0%</span>
+                        </div>
+                        <div class="stats-row">
+                            <span>Games Played</span>
+                            <span id="gamesPlayed">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-card">
+                        <h3>Game Mode Stats</h3>
+                        <div id="gameModeStats"></div>
+                    </div>
+
+                    <div class="stats-card">
+                        <h3>Recent Sessions</h3>
+                        <div id="recentSessions"></div>
+                    </div>
+
+                    <div class="stats-card">
+                        <h3>Leaderboard</h3>
+                        <div id="leaderboard"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="backToMenuBtn">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal hidden" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Settings</h3>
+                    <button class="btn btn-icon" id="closeSettings">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <h4>Appearance</h4>
+                        <div class="setting-item">
+                            <label>Theme</label>
+                            <select id="themeSelect">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="high-contrast">High Contrast</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Font Size</label>
+                            <input type="range" id="fontSizeSlider" min="14" max="24" value="18">
+                            <span id="fontSizeValue">18px</span>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h4>Audio</h4>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="soundEnabled" checked>
+                                Enable Sound Effects
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>Volume</label>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                            <span id="volumeValue">50%</span>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h4>Accessibility</h4>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="highContrast">
+                                High Contrast Mode
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="reduceMotion">
+                                Reduce Animations
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game-data.js"></script>
+    <script src="game-engine.js"></script>
+    <script src="ui-controller.js"></script>
+    <script src="stats-manager.js"></script>
+    <script src="audio-manager.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
