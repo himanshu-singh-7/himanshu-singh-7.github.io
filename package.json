@@ -1,0 +1,17 @@
+{
+  "name": "711typer",
+  "version": "1.0.0",
+  "description": "A comprehensive typing game to improve typing skills",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server . -p 3000 -o",
+    "start": "npx http-server . -p 3000 -o",
+    "serve": "npx http-server . -p 3000"
+  },
+  "keywords": ["typing", "game", "education", "wpm", "accuracy"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
